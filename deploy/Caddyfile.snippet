@@ -1,0 +1,22 @@
+# Блок для /etc/caddy/Caddyfile вместо текущего molokohub.site (редирект на pool).
+# Статика лежит в /opt/molokohub/public. Вход и выход живут в DroidHub (/sso/*).
+molokohub.site {
+	handle /sso/* {
+		reverse_proxy 127.0.0.1:8090
+	}
+	handle_path /api/pool/* {
+		reverse_proxy 127.0.0.1:8080
+	}
+	handle_path /api/droid/* {
+		reverse_proxy 127.0.0.1:8090
+	}
+	handle {
+		route {
+			forward_auth 127.0.0.1:8090 {
+				uri /sso/verify
+			}
+			root * /opt/molokohub/public
+			file_server
+		}
+	}
+}
