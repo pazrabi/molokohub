@@ -10,10 +10,10 @@
       t.setAttribute('aria-current', on ? 'page' : 'false');
     });
     names.forEach(function (n) {
-      var f = document.getElementById(n);
+      var panel = document.getElementById(n);
       var on = n === name;
-      f.hidden = !on;
-      if (on && !f.src) f.src = f.dataset.src; // панель грузится при первом открытии, дальше живёт в фоне
+      panel.hidden = !on;
+      if (on && panel.dataset.src && !panel.hasAttribute('src')) panel.src = panel.dataset.src;
     });
     try { localStorage.setItem('molokohub.tab', name); } catch (e) {}
     document.title = 'molokohub';

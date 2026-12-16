@@ -4,19 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>molokohub</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="bar">
   <nav class="tabs" aria-label="Инструменты">
     <button class="tab" data-tab="pool" type="button">Gemini Pool</button>
     <button class="tab" data-tab="droid" type="button">DroidHub</button>
+    <button class="tab" data-tab="servers" type="button">VPS Pool</button>
   </nav>
   <a class="logout" href="/sso/logout">Выйти</a>
 </header>
 <main class="stage">
   <iframe id="pool" class="panel" title="Gemini Pool" data-src="https://pool.molokohub.site/?embed=1" hidden></iframe>
   <iframe id="droid" class="panel" title="DroidHub" data-src="https://droidhub.molokohub.site/?embed=1" hidden></iframe>
+  <iframe id="servers" class="panel" title="VPS Pool" data-src="/vps-pool/?embed=1" hidden></iframe>
 </main>
 <script src="app.js"></script>
 </body>
