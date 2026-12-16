@@ -1,9 +1,7 @@
 :root {
-  --bg: #f6f7f9; --card: #ffffff; --ink: #1b1f27; --muted: #6b7380; --line: #e3e6eb;
-  --accent: #2f6fed;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #0f1218; --card: #171b23; --ink: #e8ebf0; --muted: #9aa3b2; --line: #262c37; --accent: #5b8cff; }
+  color-scheme: dark;
+  --bg: #191919; --card: #212121; --ink: #f3f3f3; --muted: #b3b3b3; --line: #3a3a3a;
+  --control: #343434; --control-hover: #404040; --accent: #80aaff;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -14,10 +12,15 @@ body { margin: 0; display: flex; flex-direction: column; background: var(--bg); 
 .tabs { display: flex; gap: 6px; overflow-x: auto; }
 .tab { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer;
   color: var(--muted); background: transparent; border: 1px solid transparent; white-space: nowrap; }
-.tab:hover { color: var(--ink); border-color: var(--line); }
-.tab.active { color: var(--accent); background: var(--bg); border-color: var(--line); }
+.tab:hover { color: var(--ink); background: var(--control-hover); }
+.tab.active { color: var(--ink); background: var(--control); border-color: var(--line); }
+.tab:focus-visible, .logout:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .logout { color: var(--muted); text-decoration: none; font-size: 14px; }
 .logout:hover { color: var(--ink); }
 .stage { position: relative; flex: 1; min-height: 0; }
 .panel { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); }
 .panel[hidden] { display: none; }
+@media (max-width: 640px) {
+  .bar { padding: 0 10px; }
+  .tab { padding-inline: 8px; font-size: 14px; }
+}

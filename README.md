@@ -1,12 +1,15 @@
 # molokohub
 
-Единый сайт `molokohub.site`: общая шапка «Gemini Pool | DroidHub», вкладки без перезагрузки, один вход.
+Единая оболочка `molokohub.site` со вкладками Gemini Pool, DroidHub и VPS Pool. Один вход для всех вкладок.
 
-- `public/` — статическая оболочка (HTML/CSS/JS без сборки). Панели открываются в iframe с `?embed=1`, загружаются при первом открытии и дальше живут в фоне.
-- `deploy/Caddyfile.snippet` — шлюз: `/` статика (за `forward_auth` на `/sso/verify`), `/api/pool/*` → 127.0.0.1:8080, `/api/droid/*` → 127.0.0.1:8090, `/sso/*` → DroidHub.
+`public/` содержит шапку и переключение вкладок. Каждая панель загружается в iframe при первом открытии. Разметка и код панелей находятся в соседних проектах.
 
-## Фаза 1 (сейчас)
-Оболочка с iframe. Нужно от панелей: режим `?embed=1` (скрыть свою шапку/полоску вкладок) и разрешить встраивание тем же сайтом (`Content-Security-Policy: frame-ancestors https://molokohub.site`, без `X-Frame-Options: DENY`).
+| Вкладка | Проект | Адрес панели |
+| --- | --- | --- |
+| Gemini Pool | `~/projects/gemini-pool` | `https://pool.molokohub.site/?embed=1` |
+| DroidHub | `~/projects/droidhub` | `https://droidhub.molokohub.site/?embed=1` |
+| VPS Pool | `~/projects/vps-pool` | `/vps-pool/?embed=1` |
 
-## Фаза 2 (по желанию)
-Нативные модули вместо iframe, запросы через `/api/pool/*` и `/api/droid/*`.
+`MOLOKOHUB_SSH_HOST=user@host bash deploy/install.sh` публикует оболочку в `/opt/molokohub/public`. Панели выкладываются из своих проектов. VPS Pool подключает статику по пути `/vps-pool/` при собственной выкладке, а вкладка открывается по `/#servers`.
+
+`deploy/Caddyfile.snippet` описывает шлюз для оболочки, панелей и единого входа. На маршруте `/api/servers/*` Caddy проверяет вход через DroidHub и передаёт запросы VPS Pool на `127.0.0.1:8075`. При развёртывании сайта конфигурация Caddy применяется отдельно с согласия владельца.
